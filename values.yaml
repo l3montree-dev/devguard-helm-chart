@@ -237,10 +237,13 @@ api:
   github:
     enabled: true
     appId: abc
+    clientId: ""
     # needs to contain "webhookSecret"
     existingWebhookSecretSecretName: github-app-webhook-secret
     # needs to contain key "privateKey"
     existingPrivateKeySecretName: github-app-private-key
+    # needs to contain key "clientSecret"
+    existingClientSecretSecretName: github-app-client-secret
 
   ingress:
     enabled: true
