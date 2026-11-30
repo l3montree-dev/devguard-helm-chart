@@ -46,6 +46,7 @@ jobs:
           args: devguard-scanner secret-scanning --assetName="${{ env.DEVGUARD_ASSET_NAME }}" --apiUrl="${{ env.DEVGUARD_API_URL }}" --token="${{ secrets.DEVGUARD_TOKEN }}" --path="." --defaultRef="${{ github.event.repository.default_branch }}" --ref="${{ github.ref_name }}" --isTag="${{ github.ref_type == 'tag' }}" --webUI=${{ env.DEVGUARD_WEB_UI }}
 
   upload-sboms:
+    needs: [devguard_secret_scanning]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -70,7 +71,7 @@ jobs:
           args: >-
             -c "devguard-scanner curl -X POST -H 'Content-Type: application/json'
             -d $(cat .github/sbom-artifact.json)
-            $DEVGUARD_API_URL/api/v1/organizations/$DEVGUARD_ASSET_NAME/refs/$(devguard-scanner slug $GITHUB_REF_NAME)/artifacts/"
+            $DEVGUARD_API_URL/api/v1/organizations/$DEVGUARD_ASSET_NAME/refs/$(echo $GITHUB_REF_NAME | tr 'A-Z' 'a-z' | sed 's/[^a-z0-9]/-/g')/artifacts/"
         env:
           DEVGUARD_TOKEN: ${{ secrets.DEVGUARD_TOKEN }}
  
