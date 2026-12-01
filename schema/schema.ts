@@ -357,11 +357,15 @@ export const schema = {
         {
           enabled: true,
           appId: "abc",
+          clientId: "",
           existingWebhookSecretSecretName: f("github-app-webhook-secret", {
             comment: 'needs to contain "webhookSecret"',
           }),
           existingPrivateKeySecretName: f("github-app-private-key", {
             comment: 'needs to contain key "privateKey"',
+          }),
+          existingClientSecretSecretName: f("github-app-client-secret", {
+            comment: 'needs to contain key "clientSecret"',
           }),
         },
         { comment: "GitHub App Integration Settings" },

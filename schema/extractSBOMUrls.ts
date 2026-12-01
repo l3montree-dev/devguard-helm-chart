@@ -8,7 +8,7 @@ const postgresqlOrg = "6d0af4fc-f4c4-429d-9889-6ef932a40713";
 
 const artifacts: Record<
   string,
-  { org: string; name: string; repo: string; upstreamVersion?: string }
+  { org: string; name: string; repo: string; upstream?: boolean }
 > = {
   // kratos/postgresql OCI tags carry an upstream-version prefix (e.g.
   // "16.15-v1.13.3-amd64") - see upstream_version in devguard's
@@ -18,7 +18,7 @@ const artifacts: Record<
     org: kratosOrg,
     name: "kratos",
     repo: "ghcr.io/l3montree-dev/devguard/kratos",
-    upstreamVersion: "v26.2.0",
+    upstream: true,
   },
   api: {
     org: apiOrg,
@@ -34,7 +34,7 @@ const artifacts: Record<
     org: postgresqlOrg,
     name: "postgresql",
     repo: "ghcr.io/l3montree-dev/devguard/postgresql",
-    upstreamVersion: "16.15",
+    upstream: true,
   },
 };
 
@@ -46,17 +46,26 @@ async function readTagsFromRepo(repoRoot: string) {
   const webTag = values.web.image.tag as string;
 
   return {
-    kratos: apiTag,
-    api: apiTag,
-    web: webTag,
-    postgresql: apiTag,
+    tags: {
+      kratos: apiTag,
+      api: apiTag,
+      web: webTag,
+      postgresql: apiTag,
+    },
+    upstreamVersions: {
+      kratos: values.kratos.image.tag as string,
+      postgresql: values.postgresql.image.tag as string,
+    } as Record<string, string>,
   };
 }
 
-export function buildSBOMUrls(tags: Record<keyof typeof artifacts, string>) {
-  return Object.entries(artifacts).map(([key, { org, name, repo, upstreamVersion }]) => {
+export function buildSBOMUrls(
+  tags: Record<keyof typeof artifacts, string>,
+  upstreamVersions: Record<string, string>,
+) {
+  return Object.entries(artifacts).map(([key, { org, name, repo, upstream }]) => {
     const tag = tags[key as keyof typeof artifacts];
-    const ociTag = upstreamVersion ? `${upstreamVersion}-${tag}` : tag;
+    const ociTag = upstream ? `${upstreamVersions[key]}-${tag}` : tag;
     const purl = `pkg:oci/${name}?repository_url=${repo}&arch=amd64&tag=${ociTag}-amd64`;
     return {
       name: key,
@@ -66,10 +75,10 @@ export function buildSBOMUrls(tags: Record<keyof typeof artifacts, string>) {
 }
 
 export async function buildSBOMArtifact(repoRoot: string) {
-  const tags = await readTagsFromRepo(repoRoot);
+  const { tags, upstreamVersions } = await readTagsFromRepo(repoRoot);
   return {
     artifactName: "pkg:oci/devguard-helm-chart",
-    informationSources: buildSBOMUrls(tags).map(({ url }) => ({ url })),
+    informationSources: buildSBOMUrls(tags, upstreamVersions).map(({ url }) => ({ url })),
   };
 }
 
