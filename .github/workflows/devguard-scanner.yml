@@ -74,7 +74,7 @@ jobs:
           entrypoint: /bin/sh
           args: >-
             -c "devguard-scanner curl -X POST -H 'Content-Type: application/json'
-            -d @.github/sbom-artifact.json
+            -d $(cat .github/sbom-artifact.json)
             $DEVGUARD_API_URL/api/v1/organizations/$DEVGUARD_ASSET_NAME/refs/$REF_ENCODED/artifacts/"
         env:
           DEVGUARD_TOKEN: ${{ secrets.DEVGUARD_TOKEN }}
