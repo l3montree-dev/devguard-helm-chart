@@ -347,6 +347,8 @@ web:
   # Custom Theme URLs (leave empty to use default theme)
   themeJsUrl: ""
   themeCssUrl: ""
+  # Comma-separated origins added to every Content-Security-Policy directive (e.g. https://cdn.example.com,https://*.example.com). Bare hosts default to https://
+  cspAllowSrc: ""
   errorTracking:
     # https://<your-error-tracking-dsn>
     dsn: ""

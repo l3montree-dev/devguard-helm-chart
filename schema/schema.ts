@@ -472,6 +472,10 @@ export const schema = {
         comment: "Custom Theme URLs (leave empty to use default theme)",
       }),
       themeCssUrl: "",
+      cspAllowSrc: f("", {
+        comment:
+          "Comma-separated origins added to every Content-Security-Policy directive (e.g. https://cdn.example.com,https://*.example.com). Bare hosts default to https://",
+      }),
       errorTracking: {
         dsn: f("", { comment: "https://<your-error-tracking-dsn>" }),
       },

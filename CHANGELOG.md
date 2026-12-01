@@ -4,6 +4,14 @@ All notable changes to the DevGuard Helm chart are documented here.
 
 For API and web frontend changes see the [main DevGuard CHANGELOG](https://github.com/l3montree-dev/devguard/blob/main/CHANGELOG.md).
 
+## [v1.20.2]
+
+### Added
+
+- `web.cspAllowSrc` (default empty): comma-separated origins that devguard-web adds to every directive of its Content-Security-Policy header, e.g. `https://cdn.example.com,https://*.example.com`. Hosts without a scheme default to `https://`. Use it when the web frontend has to load resources from, or be embedded by, origins the CSP otherwise blocks. Requires devguard-web `v1.20.2` or later.
+
+---
+
 ## [v1.20.1] — 2026-11-27
 
 ### Added
