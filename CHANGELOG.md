@@ -4,6 +4,14 @@ All notable changes to the DevGuard Helm chart are documented here.
 
 For API and web frontend changes see the [main DevGuard CHANGELOG](https://github.com/l3montree-dev/devguard/blob/main/CHANGELOG.md).
 
+## [v1.20.4] — 2026-12-07
+
+### Changed
+
+- Bumped default DevGuard image versions: `devguard` to `v1.20.3`, `devguard-web` to `v1.20.3`, `devguard-ci-components` to `v1.20.1`, `kratos` to `v26.2.0`, `postgresql` to `16.16`
+
+---
+
 ## [v1.20.3] — 2026-12-07
 
 ### Changed
