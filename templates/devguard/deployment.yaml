@@ -193,6 +193,8 @@ spec:
           - name: INSTANCE_ADMIN_PUB_KEY_PATH
             value: /instance_admin_pub_key.pem
         {{- end }}
+          - name: INSTANCE_PRIVATE_KEY_PATH
+            value: /instance-private-key.pem
           - name: ORY_KRATOS_PUBLIC
             value: http://kratos:4433
           - name: ORY_KRATOS_ADMIN
@@ -362,6 +364,10 @@ spec:
             subPath: publicKey
             readOnly: true
           {{- end }}
+          - mountPath: /instance-private-key.pem
+            name: instance-key
+            subPath: privateKey
+            readOnly: true
         {{- if .Values.api.tracing.enabled }}
         - name: otel-collector
           image: "{{ .Values.api.tracing.spanMetrics.image.repository }}:{{ .Values.api.tracing.spanMetrics.image.tag }}"
@@ -426,6 +432,9 @@ spec:
         secret:
           secretName: devguard-instance-admin-pub-key
       {{- end }}
+      - name: instance-key
+        secret:
+          secretName: {{ .Values.api.instanceKey.existingSecretName | default "devguard-instance-key" }}
       # Vulndb updates are downloaded to tmp
       - name: tmp-dir
         emptyDir:
