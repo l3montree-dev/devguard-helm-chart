@@ -46,6 +46,7 @@ jobs:
           args: devguard-scanner secret-scanning --assetName="${{ env.DEVGUARD_ASSET_NAME }}" --apiUrl="${{ env.DEVGUARD_API_URL }}" --token="${{ secrets.DEVGUARD_TOKEN }}" --path="." --defaultRef="${{ github.event.repository.default_branch }}" --ref="${{ github.ref_name }}" --isTag="${{ github.ref_type == 'tag' }}" --webUI=${{ env.DEVGUARD_WEB_UI }}
 
   upload-sboms:
+    needs: [devguard_secret_scanning]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -62,6 +63,10 @@ jobs:
           bun install
           bun run extractSbomUrls
 
+      - name: Encode ref name
+        id: ref
+        run: echo "encoded=$(jq -rn --arg v "$GITHUB_REF_NAME" '$v|@uri')" >> "$GITHUB_OUTPUT"
+
       - name: Create artifact from SBOM URLs
         uses: docker://ghcr.io/l3montree-dev/devguard/scanner:main
         continue-on-error: false
@@ -70,7 +75,8 @@ jobs:
           args: >-
             -c "devguard-scanner curl -X POST -H 'Content-Type: application/json'
             -d $(cat .github/sbom-artifact.json)
-            $DEVGUARD_API_URL/api/v1/organizations/$DEVGUARD_ASSET_NAME/refs/$(devguard-scanner slug $GITHUB_REF_NAME)/artifacts/"
+            $DEVGUARD_API_URL/api/v1/organizations/$DEVGUARD_ASSET_NAME/refs/$REF_ENCODED/artifacts/"
         env:
           DEVGUARD_TOKEN: ${{ secrets.DEVGUARD_TOKEN }}
+          REF_ENCODED: ${{ steps.ref.outputs.encoded }}
  
