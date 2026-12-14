@@ -8,14 +8,14 @@ For API and web frontend changes see the [main DevGuard CHANGELOG](https://githu
 
 ### Added
 
-- `api.github.clientId` (default empty) and `api.github.existingClientSecretSecretName` (default `github-app-client-secret`, needs to contain key `clientSecret`): the Client ID and client secret of your GitHub App, passed to the API as `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`.
+- `api.github.clientId` (default empty) and `api.github.existingClientSecretSecretName` (default `github-app-client-secret`, needs to contain key `secret`, like the Kratos OIDC provider secrets, so a GitHub App used for login and integration needs only one secret): the Client ID and client secret of your GitHub App, passed to the API as `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`.
 
 ### Breaking
 
 - **Self-hosted GitHub Apps need OAuth during installation.** DevGuard now verifies that the user who connects a GitHub App installation has access to it on GitHub. Without the new values, connecting a GitHub App installation fails. Migration: enable `Request user authorization (OAuth) during installation` in your GitHub App, generate a client secret, then:
 
   ```bash
-  kubectl create secret generic github-app-client-secret --from-literal=clientSecret=<your-client-secret> -n devguard
+  kubectl create secret generic github-app-client-secret --from-literal=secret=<your-client-secret> -n devguard
   ```
 
   ```yaml

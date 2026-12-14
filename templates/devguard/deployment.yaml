@@ -294,7 +294,7 @@ spec:
           - name: GITHUB_CLIENT_SECRET
             valueFrom:
               secretKeyRef:
-                key: clientSecret
+                key: secret
                 name: {{ .Values.api.github.existingClientSecretSecretName }}
                 optional: true
         {{- end }}

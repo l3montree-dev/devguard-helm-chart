@@ -254,7 +254,7 @@ api:
     existingWebhookSecretSecretName: github-app-webhook-secret
     # needs to contain key "privateKey"
     existingPrivateKeySecretName: github-app-private-key
-    # needs to contain key "clientSecret"
+    # needs to contain key "secret", the same key the kratos oidc providers use
     existingClientSecretSecretName: github-app-client-secret
 
   ingress:
