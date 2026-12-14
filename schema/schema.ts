@@ -361,13 +361,17 @@ export const schema = {
       ),
       github: f(
         {
-          enabled: true,
+          enabled: false,
           appId: "abc",
+          clientId: "",
           existingWebhookSecretSecretName: f("github-app-webhook-secret", {
             comment: 'needs to contain "webhookSecret"',
           }),
           existingPrivateKeySecretName: f("github-app-private-key", {
             comment: 'needs to contain key "privateKey"',
+          }),
+          existingClientSecretSecretName: f("github-app-client-secret", {
+            comment: 'needs to contain key "secret", the same key the kratos oidc providers use',
           }),
         },
         { comment: "GitHub App Integration Settings" },
