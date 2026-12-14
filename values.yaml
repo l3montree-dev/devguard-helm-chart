@@ -235,7 +235,7 @@ api:
     rekorUrl: ""
   # GitHub App Integration Settings
   github:
-    enabled: true
+    enabled: false
     appId: abc
     clientId: ""
     # needs to contain "webhookSecret"

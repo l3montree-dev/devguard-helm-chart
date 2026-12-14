@@ -4,6 +4,33 @@ All notable changes to the DevGuard Helm chart are documented here.
 
 For API and web frontend changes see the [main DevGuard CHANGELOG](https://github.com/l3montree-dev/devguard/blob/main/CHANGELOG.md).
 
+## [Unreleased]
+
+### Added
+
+- `api.github.clientId` (default empty) and `api.github.existingClientSecretSecretName` (default `github-app-client-secret`, needs to contain key `clientSecret`): the Client ID and client secret of your GitHub App, passed to the API as `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`.
+
+### Breaking
+
+- **Self-hosted GitHub Apps need OAuth during installation.** DevGuard now verifies that the user who connects a GitHub App installation has access to it on GitHub. Without the new values, connecting a GitHub App installation fails. Migration: enable `Request user authorization (OAuth) during installation` in your GitHub App, generate a client secret, then:
+
+  ```bash
+  kubectl create secret generic github-app-client-secret --from-literal=clientSecret=<your-client-secret> -n devguard
+  ```
+
+  ```yaml
+  api:
+    github:
+      enabled: true
+      clientId: "<your-client-id>"
+  ```
+
+  See [Create a GitHub App for Self-Hosted DevGuard](https://docs.devguard.org/how-to-guides/integrations/github/self-hosted-github-app/).
+- **`api.github.enabled` defaults to `false`.** If you use the GitHub integration, set it to `true` explicitly. Instances without GitHub no longer need any GitHub secret.
+- **The GitHub webhook secret is required if `api.github.enabled` is `true`.** The secret in `api.github.existingWebhookSecretSecretName` is no longer optional, so the API pod doesn't start without it. Before, a missing secret left the webhook endpoint accepting unsigned requests.
+
+---
+
 ## [v1.20.1] — 2026-11-27
 
 ### Added

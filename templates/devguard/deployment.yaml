@@ -286,7 +286,7 @@ spec:
               secretKeyRef:
                 key: webhookSecret
                 name: {{ .Values.api.github.existingWebhookSecretSecretName }}
-                optional: true
+                optional: false
           - name: GITHUB_CLIENT_ID
             value: {{ .Values.api.github.clientId | quote }}
           - name: GITHUB_CLIENT_SECRET

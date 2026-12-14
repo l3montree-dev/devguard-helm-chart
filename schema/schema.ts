@@ -355,7 +355,7 @@ export const schema = {
       ),
       github: f(
         {
-          enabled: true,
+          enabled: false,
           appId: "abc",
           clientId: "",
           existingWebhookSecretSecretName: f("github-app-webhook-secret", {
