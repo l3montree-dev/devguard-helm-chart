@@ -63,9 +63,9 @@ jobs:
           bun install
           bun run extractSbomUrls
 
-      - name: Encode ref name
+      - name: URL-encode ref name
         id: ref
-        run: echo "encoded=$(jq -rn --arg v "$GITHUB_REF_NAME" '$v|@uri')" >> "$GITHUB_OUTPUT"
+        run: echo "encoded=$(jq -rn --arg ref "$GITHUB_REF_NAME" '$ref|@uri')" >> "$GITHUB_OUTPUT"
 
       - name: Create artifact from SBOM URLs
         uses: docker://ghcr.io/l3montree-dev/devguard/scanner:main

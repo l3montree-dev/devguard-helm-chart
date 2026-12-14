@@ -31,6 +31,30 @@ For API and web frontend changes see the [main DevGuard CHANGELOG](https://githu
 
 ---
 
+## [v1.20.4] — 2026-12-07
+
+### Changed
+
+- Bumped default DevGuard image versions: `devguard` to `v1.20.3`, `devguard-web` to `v1.20.3`, `devguard-ci-components` to `v1.20.1`, `kratos` to `v26.2.0`, `postgresql` to `16.16`
+
+---
+
+## [v1.20.3] — 2026-12-07
+
+### Changed
+
+- Bumped default DevGuard image versions: `devguard` to `v1.20.2`, `devguard-web` to `v1.20.3`, `devguard-ci-components` to `v1.20.1`, `kratos` to `v26.2.0`, `postgresql` to `16.16`
+
+---
+
+## [v1.20.2]
+
+### Added
+
+- `web.cspAllowSrc` (default empty): comma-separated origins that devguard-web adds to every directive of its Content-Security-Policy header, e.g. `https://cdn.example.com,https://*.example.com`. Hosts without a scheme default to `https://`. Use it when the web frontend has to load resources from, or be embedded by, origins the CSP otherwise blocks. Requires devguard-web `v1.20.2` or later.
+
+---
+
 ## [v1.20.1] — 2026-11-27
 
 ### Added

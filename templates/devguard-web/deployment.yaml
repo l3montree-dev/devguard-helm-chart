@@ -91,6 +91,8 @@ spec:
             value: {{ .Values.web.themeJsIntegrity | quote }}
           - name: THEME_CSS_URL
             value: {{ .Values.web.themeCssUrl | quote }}
+          - name: CSP_ALLOW_SRC
+            value: {{ .Values.web.cspAllowSrc | default "" | quote }}
           - name: ANALYTICS_SCRIPT_URL
             value: {{ .Values.web.analyticsScriptUrl | quote }}
           - name: ANALYTICS_WEBSITE_ID

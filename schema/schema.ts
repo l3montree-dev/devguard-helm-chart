@@ -315,6 +315,12 @@ export const schema = {
             'Name of the secret holding the EC (prime256v1) private key (data key\n"privateKey") used to sign In-Toto attestations and SLSA build provenance.\nLeave empty (default) to have the chart generate and manage the key in a\nsecret named "ec-private-key"; the generated key is preserved across upgrades.\nSet it to the name of a secret you created yourself to bring your own key — the\nchart then only references that secret and generates nothing. This is also how\nto run the chart where the helm "lookup" function is unavailable (e.g. ArgoCD).\nThat secret must contain a data key "privateKey"; create one with:\nopenssl ecparam -name prime256v1 -genkey -noout -out private.ec.key\nkubectl create secret generic ec-private-key --from-file=privateKey=private.ec.key -n devguard',
         }),
       },
+      instanceKey: {
+        existingSecretName: f("", {
+          comment:
+            'Name of the secret holding the P-256 private key (data key "privateKey") that\nidentifies this instance at the exploitability exchange.\nLeave empty (default) to have the chart generate and manage the key in a\nsecret named "devguard-instance-key"; the generated key is preserved across upgrades.\nSet it to the name of a secret you created yourself to bring your own key — the\nchart then only references that secret and generates nothing. This is also how\nto run the chart where the helm "lookup" function is unavailable (e.g. ArgoCD).\nThe key may be PEM or the hex output of the devguard-cli gen-admin-key command; create one with:\nopenssl ecparam -name prime256v1 -genkey -noout -out instance.key\nkubectl create secret generic devguard-instance-key --from-file=privateKey=instance.key -n devguard',
+        }),
+      },
       riverUI: f(
         {
           enabled: false,
@@ -476,6 +482,10 @@ export const schema = {
         comment: "Custom Theme URLs (leave empty to use default theme)",
       }),
       themeCssUrl: "",
+      cspAllowSrc: f("", {
+        comment:
+          "Comma-separated origins added to every Content-Security-Policy directive (e.g. https://cdn.example.com,https://*.example.com). Bare hosts default to https://",
+      }),
       errorTracking: {
         dsn: f("", { comment: "https://<your-error-tracking-dsn>" }),
       },
