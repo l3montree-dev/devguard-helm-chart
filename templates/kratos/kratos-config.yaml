@@ -94,6 +94,9 @@ data:
             {{- range .Values.kratos.oidc.providers }}
             - id: {{ .id }}
               provider: {{ .provider }}
+              {{- if .label }}
+              label: {{ .label | quote }}
+              {{- end }}
               client_id: {{ .clientId }}
               client_secret: "will be overwritten with env variable"
               {{- if .issuerUrl }}

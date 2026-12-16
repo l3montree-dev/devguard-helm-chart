@@ -9,6 +9,7 @@ For API and web frontend changes see the [main DevGuard CHANGELOG](https://githu
 ### Added
 
 - `api.github.clientId` (default empty) and `api.github.existingClientSecretSecretName` (default `github-app-client-secret`, needs to contain key `secret`, like the Kratos OIDC provider secrets, so a GitHub App used for login and integration needs only one secret): the Client ID and client secret of your GitHub App, passed to the API as `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`.
+- `kratos.oidc.providers[].label` (optional): the button text on the login page. Markdown images with full URLs in the label become the button icon, a second image is used in dark mode, e.g. `"![](https://devguard.example.com/assets/provider-icons/gitlab.svg) ![](https://devguard.example.com/assets/provider-icons/gitlab_w.svg) GitLab"`. Without it, the button shows the provider `id`.
 
 ### Breaking
 

@@ -32,6 +32,8 @@ kratos:
     #   existingClientSecretName: github-client-secret # needs to contain key "secret"
     # - id: gitlab
     #   provider: gitlab
+    #   # optional, button text on the login page; markdown images with full URLs become the icon, a second image is used in dark mode
+    #   label: "![](https://devguard.example.com/assets/provider-icons/gitlab.svg) ![](https://devguard.example.com/assets/provider-icons/gitlab_w.svg) GitLab"
     #   issuerUrl: https://gitlab.de
     #   clientId: client-id
     #   existingClientSecretName: gitlab-secret
