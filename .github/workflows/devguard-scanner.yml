@@ -63,20 +63,29 @@ jobs:
           bun install
           bun run extractSbomUrls
 
-      - name: URL-encode ref name
+      - name: URL-encode ref and artifact name
         id: ref
-        run: echo "encoded=$(jq -rn --arg ref "$GITHUB_REF_NAME" '$ref|@uri')" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "encoded=$(jq -rn --arg ref "$GITHUB_REF_NAME" '$ref|@uri')" >> "$GITHUB_OUTPUT"
+          echo "artifact=$(jq -r '.artifactName|@uri' .github/sbom-artifact.json)" >> "$GITHUB_OUTPUT"
 
-      - name: Create artifact from SBOM URLs
+      # PUT replaces the information sources of an existing artifact (POST would
+      # 409 once the artifact exists and leave stale SBOM URLs behind). Fall back
+      # to POST when the artifact does not exist yet on this ref.
+      - name: Create or update artifact from SBOM URLs
         uses: docker://ghcr.io/l3montree-dev/devguard/scanner:main
         continue-on-error: false
         with:
           entrypoint: /bin/sh
           args: >-
-            -c "devguard-scanner curl -X POST -H 'Content-Type: application/json'
+            -c "devguard-scanner curl -X PUT -H 'Content-Type: application/json'
+            -d $(cat .github/sbom-artifact.json)
+            $DEVGUARD_API_URL/api/v1/organizations/$DEVGUARD_ASSET_NAME/refs/$REF_ENCODED/artifacts/$ARTIFACT_ENCODED/
+            || devguard-scanner curl -X POST -H 'Content-Type: application/json'
             -d $(cat .github/sbom-artifact.json)
             $DEVGUARD_API_URL/api/v1/organizations/$DEVGUARD_ASSET_NAME/refs/$REF_ENCODED/artifacts/"
         env:
           DEVGUARD_TOKEN: ${{ secrets.DEVGUARD_TOKEN }}
           REF_ENCODED: ${{ steps.ref.outputs.encoded }}
+          ARTIFACT_ENCODED: ${{ steps.ref.outputs.artifact }}
  
