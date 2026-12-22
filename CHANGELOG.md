@@ -4,12 +4,26 @@ All notable changes to the DevGuard Helm chart are documented here.
 
 For API and web frontend changes see the [main DevGuard CHANGELOG](https://github.com/l3montree-dev/devguard/blob/main/CHANGELOG.md).
 
-## [Unreleased]
+## [unreleased]
 
 ### Added
 
 - `api.github.clientId` (default empty) and `api.github.existingClientSecretSecretName` (default `github-app-client-secret`, needs to contain key `secret`, like the Kratos OIDC provider secrets, so a GitHub App used for login and integration needs only one secret): the Client ID and client secret of your GitHub App, passed to the API as `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`.
 - `kratos.oidc.providers[].label` (optional): the button text on the login page. Markdown images with full URLs in the label become the button icon, a second image is used in dark mode, e.g. `"![](https://devguard.example.com/assets/provider-icons/gitlab.svg) ![](https://devguard.example.com/assets/provider-icons/gitlab_w.svg) GitLab"`. Without it, the button shows the provider `id`.
+- `kratos.verificationAfterSignUp.required` (default `false`): forces email verification. When `true` (and `verificationAfterSignUp.enabled` is `true`), Kratos shows the verification screen after sign up and after profile changes, rejects password, passkey and WebAuthn logins with an unverified email address, and devguard-web shows a banner for unverified email addresses (passed as `EMAIL_VERIFICATION_ENABLED`).
+- `web.altcha.enabled` (default `false`) and `web.altcha.existingSecretName` (default empty): a proof-of-work challenge ([ALTCHA](https://altcha.org)) on login, registration, recovery and verification to slow down automated sign ups and brute force attempts. Without an existing secret, the chart generates an HMAC secret in `devguard-web-altcha` (key `hmacSecret`) and keeps it across upgrades. Passed to devguard-web as `ALTCHA_HMAC_SECRET`.
+- `api.instanceKey.existingSecretName` (default empty): the P-256 private key that identifies this instance at the exploitability exchange, mounted into the API and passed as `INSTANCE_PRIVATE_KEY_PATH`. Without an existing secret, the chart generates the key in `devguard-instance-key` (key `privateKey`) and keeps it across upgrades. PEM and the hex output of `devguard-cli gen-admin-key` are accepted. **This connects Helm installs to the exploitability exchange by default:** once a day the API submits its false positive VEX rules to `https://api.exploitability-exchange.org` and downloads the published VEX datasets. To opt out, set `api.additionalEnvs: { DISABLE_GLOBAL_VEX_SHARING: "true" }`. Where the Helm `lookup` function is unavailable (e.g. ArgoCD), create the secret yourself, otherwise a new key is generated on every render:
+
+  ```bash
+  openssl ecparam -name prime256v1 -genkey -noout -out instance.key
+  kubectl create secret generic devguard-instance-key --from-file=privateKey=instance.key -n devguard
+  ```
+
+### Changed
+
+- Bumped default DevGuard image versions: `devguard` to `v1.30.0`, `devguard-web` to `v1.30.0`, `kratos` to `v26.2.0`, `postgresql` to `16.16`
+- **OIDC logins mark the email address as verified** if the identity provider reports it as verified, so users signing in with GitHub, GitLab or another OIDC provider are not asked to verify their email again when `kratos.verificationAfterSignUp.required` is `true`.
+- The terms checkbox on the registration page reads "I agree to the terms of use and privacy policy".
 
 ### Breaking
 
