@@ -185,7 +185,19 @@ jobs:
         echo "Pushing chart: $CHART_PACKAGE to oci://$REGISTRY/$GITHUB_REPOSITORY"
         # helm push uploads $CHART_PACKAGE.prov as an OCI provenance layer
         # automatically whenever it sits next to the package.
-        helm push "./charts/$CHART_PACKAGE" "oci://$REGISTRY/$GITHUB_REPOSITORY"
+        #
+        # GHCR is eventually consistent: tagging the freshly pushed manifest
+        # occasionally fails with `failed to perform "Tag" on destination:
+        # sha256:...: not found`. The push is idempotent, so retry.
+        for attempt in 1 2 3 4 5; do
+          if helm push "./charts/$CHART_PACKAGE" "oci://$REGISTRY/$GITHUB_REPOSITORY"; then
+            exit 0
+          fi
+          echo "::warning::helm push failed (attempt $attempt/5), retrying in $((attempt * 5))s"
+          sleep $((attempt * 5))
+        done
+        echo "::error::helm push failed after 5 attempts"
+        exit 1
 
     - name: Get minor version
       id: minor
