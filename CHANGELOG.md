@@ -4,7 +4,7 @@ All notable changes to the DevGuard Helm chart are documented here.
 
 For API and web frontend changes see the [main DevGuard CHANGELOG](https://github.com/l3montree-dev/devguard/blob/main/CHANGELOG.md).
 
-## [unreleased]
+## [v1.21.0] - 2026-12-23
 
 ### Added
 
