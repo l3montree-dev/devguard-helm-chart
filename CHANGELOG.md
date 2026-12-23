@@ -21,7 +21,7 @@ For API and web frontend changes see the [main DevGuard CHANGELOG](https://githu
 
 ### Changed
 
-- Bumped default DevGuard image versions: `devguard` to `v1.30.0`, `devguard-web` to `v1.30.0`, `kratos` to `v26.2.0`, `postgresql` to `16.16`
+- Bumped default DevGuard image versions: `devguard` to `v1.21.0`, `devguard-web` to `v1.21.0`, `kratos` to `v26.2.0`, `postgresql` to `16.16`
 - **OIDC logins mark the email address as verified** if the identity provider reports it as verified, so users signing in with GitHub, GitLab or another OIDC provider are not asked to verify their email again when `kratos.verificationAfterSignUp.required` is `true`.
 - The terms checkbox on the registration page reads "I agree to the terms of use and privacy policy".
 
